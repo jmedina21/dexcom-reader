@@ -2,7 +2,7 @@
   "$schema": "https://www.raycast.com/schemas/extension.json",
   "name": "dexcom-reader",
   "title": "Dexcom Reader",
-  "description": "Get your glucose readings from Dexcom",
+  "description": "View your latest Dexcom glucose (CGM) readings and trends using Dexcom Share, without opening the Dexcom app.",
   "icon": "glucometer.png",
   "author": "pablo_medina",
   "categories": [
@@ -15,6 +15,43 @@
       "title": "Glucose Readings",
       "description": "Get your glucose readings from Dexcom",
       "mode": "view"
+    }
+  ],
+  "widgets": [
+    {
+      "name": "glucose-widget",
+      "title": "Glucose",
+      "description": "Your latest Dexcom glucose reading, trend arrow, and recent readings as a chart.",
+      "icon": "glucometer.png",
+      "interval": "5m",
+      "preferences": [
+        {
+          "name": "chartHours",
+          "type": "dropdown",
+          "required": false,
+          "default": "24",
+          "title": "Chart Range",
+          "description": "How many hours of readings the chart shows",
+          "data": [
+            {
+              "title": "24 Hours",
+              "value": "24"
+            },
+            {
+              "title": "12 Hours",
+              "value": "12"
+            },
+            {
+              "title": "6 Hours",
+              "value": "6"
+            },
+            {
+              "title": "3 Hours",
+              "value": "3"
+            }
+          ]
+        }
+      ]
     }
   ],
   "preferences": [
@@ -39,17 +76,33 @@
       "title": "Region",
       "label": "North America",
       "description": "Check if your Dexcom account is from North America"
+    },
+    {
+      "name": "lowThreshold",
+      "type": "textfield",
+      "required": false,
+      "default": "70",
+      "title": "Low Threshold (mg/dL)",
+      "description": "Readings below this show in red"
+    },
+    {
+      "name": "highThreshold",
+      "type": "textfield",
+      "required": false,
+      "default": "180",
+      "title": "High Threshold (mg/dL)",
+      "description": "Readings above this show in orange, and the widget chart draws a line at it"
     }
   ],
   "dependencies": {
-    "@raycast/api": "^1.98.2",
-    "@raycast/utils": "^1.17.0",
+    "@raycast/api": "^2.16.2",
+    "@raycast/utils": "^2.3.3",
     "axios": "^1.9.0"
   },
   "devDependencies": {
     "@raycast/eslint-config": "^2.0.4",
-    "@types/node": "22.13.10",
-    "@types/react": "19.0.10",
+    "@types/node": "^26.6.5",
+    "@types/react": "^19.3.0",
     "eslint": "^9.22.0",
     "prettier": "^3.5.3",
     "typescript": "^5.8.2"
