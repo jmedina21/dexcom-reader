@@ -5,6 +5,9 @@
   "description": "View your latest Dexcom glucose (CGM) readings and trends using Dexcom Share, without opening the Dexcom app.",
   "icon": "glucometer.png",
   "author": "pablo_medina",
+  "contributors": [
+    "ibll"
+  ],
   "categories": [
     "Other"
   ],
@@ -19,37 +22,93 @@
   ],
   "widgets": [
     {
-      "name": "glucose-widget",
-      "title": "Glucose",
-      "description": "Your latest Dexcom glucose reading, trend arrow, and recent readings as a chart.",
-      "icon": "glucometer.png",
-      "interval": "5m",
+      "name": "readings-history",
+      "title": "Glucose History",
+      "description": "Latest reading, trend and recent history chart",
+      "interval": "1m",
       "preferences": [
         {
-          "name": "chartHours",
+          "name": "range",
+          "title": "Range",
+          "description": "How much history the chart shows",
           "type": "dropdown",
           "required": false,
-          "default": "24",
-          "title": "Chart Range",
-          "description": "How many hours of readings the chart shows",
+          "default": "3",
           "data": [
             {
-              "title": "24 Hours",
-              "value": "24"
+              "title": "1 hour",
+              "value": "1"
             },
             {
-              "title": "12 Hours",
-              "value": "12"
+              "title": "3 hours",
+              "value": "3"
             },
             {
-              "title": "6 Hours",
+              "title": "6 hours",
               "value": "6"
             },
             {
-              "title": "3 Hours",
-              "value": "3"
+              "title": "12 hours",
+              "value": "12"
+            },
+            {
+              "title": "24 hours",
+              "value": "24"
             }
           ]
+        },
+        {
+          "name": "style",
+          "type": "dropdown",
+          "required": false,
+          "title": "Style",
+          "description": "Draw readings as a connected line, or as separate dots when the chart has few enough readings to show every one.",
+          "default": "line",
+          "data": [
+            {
+              "title": "Line",
+              "value": "line"
+            },
+            {
+              "title": "Prefer Dots",
+              "value": "dots"
+            }
+          ]
+        },
+        {
+          "name": "showAge",
+          "title": "Labels",
+          "label": "Time since reading",
+          "description": "Always show how long ago the latest reading was taken",
+          "type": "checkbox",
+          "required": false,
+          "default": true
+        },
+        {
+          "name": "showRange",
+          "title": "",
+          "label": "Graph timeframe",
+          "description": "How many hours the chart covers",
+          "type": "checkbox",
+          "required": false,
+          "default": true
+        }
+      ]
+    },
+    {
+      "name": "reading",
+      "title": "Current Glucose",
+      "description": "Latest reading and trend in large type",
+      "interval": "1m",
+      "preferences": [
+        {
+          "name": "showAge",
+          "title": "Labels",
+          "label": "Time since reading",
+          "description": "Always show how long ago the latest reading was taken",
+          "type": "checkbox",
+          "required": false,
+          "default": true
         }
       ]
     }
@@ -78,24 +137,44 @@
       "description": "Check if your Dexcom account is from North America"
     },
     {
-      "name": "lowThreshold",
+      "name": "unit",
+      "title": "Unit",
+      "description": "Which unit to show",
+      "type": "dropdown",
+      "required": false,
+      "default": "mg/dL",
+      "data": [
+        {
+          "title": "mg/dL",
+          "value": "mg/dL"
+        },
+        {
+          "title": "mmol/L",
+          "value": "mmol/L"
+        }
+      ]
+    },
+    {
+      "name": "low",
+      "title": "Low Threshold",
+      "description": "Readings below this are marked Low in the list, and the chart is red while the latest reading is below it. Enter it in either unit. (Default of 70 mg/dL or 3.9 mmol/L)",
       "type": "textfield",
       "required": false,
       "default": "70",
-      "title": "Low Threshold (mg/dL)",
-      "description": "Readings below this show in red"
+      "placeholder": "70"
     },
     {
-      "name": "highThreshold",
+      "name": "high",
+      "title": "High Threshold",
+      "description": "Readings above this are marked High in the list, and the chart is yellow while the latest reading is above it. Enter it in either unit. (Default of 180 mg/dL or 10 mmol/L)",
       "type": "textfield",
       "required": false,
       "default": "180",
-      "title": "High Threshold (mg/dL)",
-      "description": "Readings above this show in orange, and the widget chart draws a line at it"
+      "placeholder": "180"
     }
   ],
   "dependencies": {
-    "@raycast/api": "^2.16.2",
+    "@raycast/api": "^2.16.1",
     "@raycast/utils": "^2.3.3",
     "axios": "^1.9.0"
   },
@@ -114,5 +193,8 @@
     "lint": "ray lint",
     "prepublishOnly": "echo \"\\n\\nIt seems like you are trying to publish the Raycast extension to npm.\\n\\nIf you did intend to publish it to npm, remove the \\`prepublishOnly\\` script and rerun \\`npm publish\\` again.\\nIf you wanted to publish it to the Raycast Store instead, use \\`npm run publish\\` instead.\\n\\n\" && exit 1",
     "publish": "npx @raycast/api@latest publish"
-  }
+  },
+  "platforms": [
+    "macOS"
+  ]
 }
